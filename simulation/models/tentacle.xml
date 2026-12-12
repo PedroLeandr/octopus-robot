@@ -1,0 +1,93 @@
+<mujoco model="octopus_tentacle">
+  <compiler angle="radian"/>
+  <option timestep=".002" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <statistic center="0 0 .20" extent=".55"/>
+  <visual><global azimuth="90" elevation="-12"/></visual>
+  <default>
+    <default class="pla">
+      <geom type="capsule" density="1240" friction=".35 .005 .0001"/>
+    </default>
+    <default class="passive">
+      <joint type="hinge" axis="0 1 0" range="-.55 .55" stiffness=".018"
+             damping=".0018" solreflimit=".004 1" solimplimit=".99 .999 .001" frictionloss=".00035" armature=".000003"/>
+    </default>
+  </default>
+  <worldbody>
+    <light pos="0 -.6 .9" dir="0 .5 -1"/>
+    <geom name="floor" type="plane" size=".6 .6 .05" rgba=".2 .23 .27 1"/>
+    <site name="left_guide" pos="-.030 0 .345" size=".002"/>
+    <site name="right_guide" pos=".030 0 .345" size=".002"/>
+    <!-- Linear equivalent of the equal-radius drum: travel = radius times angle. -->
+    <body name="servo_spool" pos="0 0 .345">
+      <inertial pos="0 0 0" mass=".030" diaginertia=".00001 .00001 .00001"/>
+      <joint name="spool_travel" type="slide" axis="1 0 0" range="-.027 .027" damping=".65"/>
+      <site name="left_spool" pos="-.009 0 0" size=".003"/>
+      <site name="right_spool" pos=".009 0 0" size=".003"/>
+    </body>
+      <body name="vertebra_1" pos="0 0 0.33">
+        <geom class="pla" fromto="0 0 -0.014 0 0 -0.036" size="0.014" rgba="0.13 0.66 0.75 1"/>
+        <site name="left_1" pos="-0.012 0 -0.039" size=".001"/>
+        <site name="right_1" pos="0.012 0 -0.039" size=".001"/>
+        <body name="vertebra_2" pos="0 0 -0.05">
+          <joint name="hinge_1" class="passive"/>
+          <geom class="pla" fromto="0 0 -0.013 0 0 -0.037" size="0.013" rgba="0.15 0.53 0.66 1"/>
+          <site name="left_2" pos="-0.011 0 -0.039" size=".001"/>
+          <site name="right_2" pos="0.011 0 -0.039" size=".001"/>
+          <body name="vertebra_3" pos="0 0 -0.05">
+            <joint name="hinge_2" class="passive"/>
+            <geom class="pla" fromto="0 0 -0.012 0 0 -0.035" size="0.012" rgba="0.13 0.66 0.75 1"/>
+            <site name="left_3" pos="-0.01 0 -0.03666" size=".001"/>
+            <site name="right_3" pos="0.01 0 -0.03666" size=".001"/>
+            <body name="vertebra_4" pos="0 0 -0.047">
+              <joint name="hinge_3" class="passive"/>
+              <geom class="pla" fromto="0 0 -0.011 0 0 -0.033" size="0.011" rgba="0.15 0.53 0.66 1"/>
+              <site name="left_4" pos="-0.009 0 -0.03432" size=".001"/>
+              <site name="right_4" pos="0.009 0 -0.03432" size=".001"/>
+              <body name="vertebra_5" pos="0 0 -0.044">
+                <joint name="hinge_4" class="passive"/>
+                <geom class="pla" fromto="0 0 -0.01 0 0 -0.031" size="0.01" rgba="0.13 0.66 0.75 1"/>
+                <site name="left_5" pos="-0.008 0 -0.03198" size=".001"/>
+                <site name="right_5" pos="0.008 0 -0.03198" size=".001"/>
+                <body name="vertebra_6" pos="0 0 -0.041">
+                  <joint name="hinge_5" class="passive"/>
+                  <geom class="pla" fromto="0 0 -0.009 0 0 -0.029" size="0.009" rgba="0.15 0.53 0.66 1"/>
+                  <site name="left_6" pos="-0.007 0 -0.02964" size=".001"/>
+                  <site name="right_6" pos="0.007 0 -0.02964" size=".001"/>
+                  <site name="tip" pos="0 0 -0.038" size=".005" rgba="1 .85 .2 1"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    <body name="target" mocap="true" pos="0 0 .06">
+      <geom type="sphere" size=".010" rgba="1 .32 .18 .55" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="left_cable" width=".001" stiffness="550" springlength="0 .29916307" rgba=".45 .75 1 1">
+      <site site="left_spool"/>
+      <site site="left_guide"/>
+      <site site="left_1"/>
+      <site site="left_2"/>
+      <site site="left_3"/>
+      <site site="left_4"/>
+      <site site="left_5"/>
+      <site site="left_6"/>
+    </spatial>
+    <spatial name="right_cable" width=".001" stiffness="550" springlength="0 .29916307" rgba="1 .35 .2 1">
+      <site site="right_spool"/>
+      <site site="right_guide"/>
+      <site site="right_1"/>
+      <site site="right_2"/>
+      <site site="right_3"/>
+      <site site="right_4"/>
+      <site site="right_5"/>
+      <site site="right_6"/>
+    </spatial>
+  </tendon>
+  <actuator>
+    <position name="servo" joint="spool_travel" kp="1000" kv="10"
+              ctrlrange="-.024 .024" forcerange="-14 14"/>
+  </actuator>
+</mujoco>

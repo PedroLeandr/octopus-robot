@@ -1,0 +1,5 @@
+mujoco>=3.17,<4
+gymnasium>=1.1,<2
+stable-baselines3>=2.6,<3
+tensorboard>=2.18,<3
+trimesh>=4.6,<5
